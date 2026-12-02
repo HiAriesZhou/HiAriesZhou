@@ -7,6 +7,8 @@ const README_PATH = process.env.README_PATH
   : new URL("../README.md", import.meta.url);
 const POSTS_MARKER = "PROFILE_POSTS";
 const BOOKMARK_ASSISTANT_KEY = "bookmark-assistant";
+const BOOKMARK_ASSISTANT_STORE_URL =
+  "https://chromewebstore.google.com/detail/khffaaemphidjmhokafmiilkcjpgiije";
 const REQUEST_TIMEOUT_MS = 30_000;
 
 const config = {
@@ -65,7 +67,8 @@ async function loadBookmarkAssistantRelease() {
     process.env.BOOKMARK_ASSISTANT_RELEASE_PAYLOAD
   );
 
-  if (payloadRelease) {
+  const savedRelease = await readBookmarkAssistantRelease();
+  if (payloadRelease && isNewerOrSameStoreVersion(payloadRelease, savedRelease)) {
     await mkdir(dirname(config.bookmarkAssistantReleasePath), {
       recursive: true,
     });
@@ -84,6 +87,10 @@ async function loadBookmarkAssistantRelease() {
     return payloadRelease;
   }
 
+  return savedRelease;
+}
+
+async function readBookmarkAssistantRelease() {
   try {
     const raw = await readFile(config.bookmarkAssistantReleasePath, "utf8");
     return parseBookmarkAssistantRelease(raw);
@@ -108,8 +115,8 @@ function parseBookmarkAssistantRelease(value) {
     return null;
   }
 
-  const version = cleanText(payload.version);
-  if (!version) {
+  const version = cleanText(payload?.version);
+  if (!parseStoreVersion(version)) {
     return null;
   }
 
@@ -118,10 +125,26 @@ function parseBookmarkAssistantRelease(value) {
   return {
     key: BOOKMARK_ASSISTANT_KEY,
     version,
-    url: publicUrl(payload.url) || "https://bookmarkassistant.com/",
+    url: BOOKMARK_ASSISTANT_STORE_URL,
     date: formatDate(publishedAt),
     publishedAt,
   };
+}
+
+function parseStoreVersion(value) {
+  if (!/^v?(?:0|[1-9]\d{0,4})(?:\.(?:0|[1-9]\d{0,4})){0,3}$/.test(value)) return null;
+  const parts = value.replace(/^v/, "").split(".").map(Number);
+  if (parts.every(part => part === 0) || parts.some(part => part > 65535)) return null;
+  return [...parts, 0, 0, 0].slice(0, 4);
+}
+
+function isNewerOrSameStoreVersion(incoming, saved) {
+  if (!saved) return true;
+  const next = parseStoreVersion(incoming.version);
+  const previous = parseStoreVersion(saved.version);
+  const index = next.findIndex((part, i) => part !== previous[i]);
+  if (index !== -1) return next[index] > previous[index];
+  return Boolean(incoming.date || !saved.date);
 }
 
 function parseReleaseRepos(value) {

@@ -40,7 +40,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_REPOS: HiAriesZhou/xtoc,HiAriesZhou/DashBye,HiAriesZhou/Hairpin,HiAriesZhou/Howler,HiAriesZhou/Gezi
-          BOOKMARK_ASSISTANT_RELEASE_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          BOOKMARK_ASSISTANT_RELEASE_PAYLOAD: ${{ github.event.action == 'bookmark-assistant-release' && toJson(github.event.client_payload) || '' }}
           BLOG_FEED_URL: https://arieszhou.com/rss.en.xml
           POST_LIMIT: 3
           TITLE_MAX_LENGTH: 60

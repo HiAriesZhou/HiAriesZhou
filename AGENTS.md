@@ -12,6 +12,8 @@ Keep README.md focused on the profile. Existing design notes live in docs/plans.
 - The workflow uses `GITHUB_TOKEN` with `contents: write` to commit README.md and the public Bookmark Assistant release metadata. Preserve that narrow file list. Workflow tests run before live updates; failed fetches prevent README commits, but validated dispatch metadata is committed before the job reports failure so a later refresh can recover it.
 - Workflow runs share a concurrency group with `queue: max` to serialize pushes without replacing pending release dispatches (up to GitHub's 100-pending-run limit). Each run explicitly checks out `github.ref` at startup so queued runs include earlier bot commits instead of the event's stale SHA. Recheck repository rules before changing the push mechanism. If a future rule requires pull requests for the bot, report the conflict rather than weakening protection or adding a credential.
 
+- Bookmark Assistant’s name links to the official website. Its version links to the Chrome Web Store, including after automatic refreshes. Record only a reviewed store version; do not read it from a source tag or repository release.
+
 ## Portfolio release reminders
 
 - The separate `check-product-releases.yml` workflow supports manual dispatch. It reads `https://www.arieszhou.com/products.json`, containing only reviewed public product names, slugs, versions and repository URLs. The feed is not deployed yet, so the daily schedule is disabled. After deploying the feed and passing a read-only live check, enable the daily schedule at 02:37 UTC.

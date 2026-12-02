@@ -71,6 +71,7 @@ async function fixture(t, { releaseStatus = 200, feedStatus = 200, releases = RE
     },
   };
 }
+const BOOKMARK_ASSISTANT_STORE_URL = "https://chromewebstore.google.com/detail/khffaaemphidjmhokafmiilkcjpgiije";
 const section = (text, key) => text.split(`<!-- ${key}:START -->`)[1].split(`<!-- ${key}:END -->`)[0];
 
 for (const failure of [null, "releases", "posts"]) {
@@ -114,7 +115,7 @@ test("writes each project's latest release, dates and three posts without alteri
   const readme = await context.readme();
   assert.equal(section(readme, "RELEASE:alpha"), '<a href="https://github.com/o/Alpha/releases/tag/v1.10.0">v1.10.0</a><br><sub>2026-09-01</sub>');
   assert.equal(section(readme, "RELEASE:beta"), "No release yet");
-  assert.equal(section(readme, "RELEASE:bookmark-assistant"), '<a href="https://bookmarkassistant.com/">v1.4.3</a><br><sub>2026-10-05</sub>');
+  assert.equal(section(readme, "RELEASE:bookmark-assistant"), `<a href="${BOOKMARK_ASSISTANT_STORE_URL}">v1.4.3</a><br><sub>2026-10-05</sub>`);
   assert.equal(section(readme, "PROFILE_POSTS"), '<sub>2026-10-05</sub> &nbsp; <a href="https://arieszhou.com/blog/newest">Newest</a><br>\n<sub>2026-09-07</sub> &nbsp; <a href="https://arieszhou.com/blog/middle">Middle</a><br>\n<sub>2026-08-03</sub> &nbsp; <a href="https://arieszhou.com/blog/tom">Tom &amp; &quot;Jerry&quot;</a>');
   assert.ok(readme.startsWith("### Hi\n<table>"));
   assert.ok(readme.endsWith("[Home](https://example.com/)\n"));
@@ -172,12 +173,28 @@ test("labels unknown dates without inventing a publication date", async t => {
 });
 
 for (const publishedAt of ["", "2026-11-10T08:00:00Z"]) {
-  test(`dispatch stores the supplied release and ${publishedAt ? "date" : "unknown date"}`, async t => {
+  test(`dispatch uses the store link rather than a supplied URL and preserves the ${publishedAt ? "date" : "unknown date"}`, async t => {
     const context = await fixture(t, { extraEnv: { BOOKMARK_ASSISTANT_RELEASE_PAYLOAD: JSON.stringify({
-      version: "v1.5.0", url: "https://bookmarkassistant.com/changelog", ...(publishedAt ? { published_at: publishedAt } : {}),
+      version: "v1.5.0", url: "https://github.com/example/internal/releases/tag/v1.5.0", ...(publishedAt ? { published_at: publishedAt } : {}),
     }) } });
     assert.equal((await context.run()).code, 0);
-    assert.deepEqual(await context.savedRelease(), { version: "v1.5.0", url: "https://bookmarkassistant.com/changelog", published_at: publishedAt });
-    assert.equal(section(await context.readme(), "RELEASE:bookmark-assistant"), `<a href="https://bookmarkassistant.com/changelog">v1.5.0</a><br><sub>${publishedAt ? "2026-11-10" : "Date unavailable"}</sub>`);
+    assert.deepEqual(await context.savedRelease(), { version: "v1.5.0", url: BOOKMARK_ASSISTANT_STORE_URL, published_at: publishedAt });
+    assert.equal(section(await context.readme(), "RELEASE:bookmark-assistant"), `<a href="${BOOKMARK_ASSISTANT_STORE_URL}">v1.5.0</a><br><sub>${publishedAt ? "2026-11-10" : "Date unavailable"}</sub>`);
   });
 }
+
+test("ignores stale and invalid store versions", async t => {
+  for (const version of ["v1.4.2", "draft", "v65536.4.5"]) {
+    const context = await fixture(t, { extraEnv: { BOOKMARK_ASSISTANT_RELEASE_PAYLOAD: JSON.stringify({
+      version, published_at: "2026-11-10",
+    }) } });
+    assert.equal((await context.run()).code, 0);
+    assert.equal((await context.savedRelease()).version, "v1.4.3");
+    assert.match(section(await context.readme(), "RELEASE:bookmark-assistant"), /v1\.4\.3/);
+  }
+});
+
+test("the workflow only forwards release payloads from the exact Bookmark Assistant event", async () => {
+  const workflow = await readFile(new URL("../.github/workflows/update-profile.yml", import.meta.url), "utf8");
+  assert.match(workflow, /BOOKMARK_ASSISTANT_RELEASE_PAYLOAD: \$\{\{ github\.event\.action == 'bookmark-assistant-release' && toJson\(github\.event\.client_payload\) \|\| '' \}\}/);
+});
