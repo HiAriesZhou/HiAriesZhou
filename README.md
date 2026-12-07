@@ -5,6 +5,11 @@ Software engineer with nine years in data security and private cloud storage. I 
 <table width="100%">
 <tr><th align="left">Project</th><th align="left">What it does</th><th align="left" width="110">Latest</th></tr>
 <tr>
+<td><a href="https://bookmarkassistant.com/"><img src="assets/projects/bookmark-assistant.png" width="18" height="18" align="absmiddle" alt="Bookmark Assistant icon"> Bookmark Assistant</a></td>
+<td>Manage Chrome bookmarks locally, with optional Notion sync and Pro folder suggestions</td>
+<td><!-- RELEASE:bookmark-assistant:START --><a href="https://chromewebstore.google.com/detail/khffaaemphidjmhokafmiilkcjpgiije">v1.5.1</a><br><sub>2026-12-05</sub><!-- RELEASE:bookmark-assistant:END --></td>
+</tr>
+<tr>
 <td><a href="https://github.com/HiAriesZhou/Howler"><img src="assets/projects/howler.png" width="18" height="18" align="absmiddle" alt="Howler icon"> Howler</a></td>
 <td>Quick AI answers on parchment; no saved chat history</td>
 <td><!-- RELEASE:howler:START --><a href="https://github.com/HiAriesZhou/Howler/releases/tag/v0.1.18">v0.1.18</a><br><sub>2026-12-05</sub><!-- RELEASE:howler:END --></td>
@@ -28,11 +33,6 @@ Software engineer with nine years in data security and private cloud storage. I 
 <td><a href="https://github.com/HiAriesZhou/DashBye"><img src="assets/projects/dashbye.png" width="18" height="18" align="absmiddle" alt="DashBye icon"> DashBye</a></td>
 <td>Chrome Web Store publishing from your repo</td>
 <td><!-- RELEASE:dashbye:START --><a href="https://github.com/HiAriesZhou/DashBye/releases/tag/v0.7.1">v0.7.1</a><br><sub>2026-10-30</sub><!-- RELEASE:dashbye:END --></td>
-</tr>
-<tr>
-<td><a href="https://bookmarkassistant.com/"><img src="assets/projects/bookmark-assistant.png" width="18" height="18" align="absmiddle" alt="Bookmark Assistant icon"> Bookmark Assistant</a></td>
-<td>Manage Chrome bookmarks locally, with optional Notion sync and Pro folder suggestions</td>
-<td><!-- RELEASE:bookmark-assistant:START --><a href="https://chromewebstore.google.com/detail/khffaaemphidjmhokafmiilkcjpgiije">v1.5.1</a><br><sub>2026-12-05</sub><!-- RELEASE:bookmark-assistant:END --></td>
 </tr>
 </table>
 
