@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="274" viewBox="0 0 76 274" role="img" aria-label="XTOC (v0.9.0)">
+  <defs>
+    <clipPath id="above_xtoc_light">
+      <rect x="0" y="0" width="76" height="258"/>
+    </clipPath>
+    <linearGradient id="cyl_xtoc_light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="10%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="94%" stop-color="#000000" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="head_xtoc_light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a8c1db"/>
+      <stop offset="50%" stop-color="#edf3f9"/>
+      <stop offset="100%" stop-color="#a8c1db"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="255" width="74" height="4" rx="2" fill="rgba(35,24,12,0.16)"/>
+  <g clip-path="url(#above_xtoc_light)">
+    <g>
+      <rect x="7" y="31.5" width="62" height="3" rx="1.5" fill="url(#head_xtoc_light)"/>
+      <rect x="3" y="34" width="70" height="224" rx="3" fill="#32475e" stroke="#223244" stroke-width="0.9"/>
+      <rect x="67" y="102" width="6" height="8" rx="1" fill="#a8c1db" opacity="0.35"/>
+      <rect x="67" y="118" width="6" height="8" rx="1" fill="#a8c1db" opacity="0.35"/>
+      <rect x="67" y="134" width="6" height="8" rx="1" fill="#a8c1db" opacity="0.35"/>
+      <rect x="67" y="150" width="6" height="8" rx="1" fill="#a8c1db" opacity="0.35"/>
+      <rect x="67" y="166" width="6" height="8" rx="1" fill="#a8c1db" opacity="0.35"/>
+      <rect x="67" y="182" width="6" height="8" rx="1" fill="#a8c1db" opacity="0.35"/>
+      <line x1="8" y1="50" x2="68" y2="50" stroke="#a8c1db" stroke-width="1" opacity="0.6"/>
+      <line x1="8" y1="88" x2="68" y2="88" stroke="#a8c1db" stroke-width="1" opacity="0.6"/>
+      <line x1="8" y1="210" x2="68" y2="210" stroke="#a8c1db" stroke-width="1" opacity="0.6"/>
+      <rect x="25" y="54.5" width="26" height="26" rx="5" fill="#f3f5f4" opacity="0.95"/>
+      <image x="27.5" y="57" width="21" height="21" href="data:image/png;base64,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" preserveAspectRatio="xMidYMid meet"/>
+      <text x="38" y="149" text-anchor="middle" dominant-baseline="central" transform="rotate(90 38 149)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="700" letter-spacing="0.35" fill="#edf3f9">XTOC</text>
+      <rect x="9" y="217" width="58" height="28" rx="2" fill="#eef3f8" stroke="#89a0b8" stroke-width="0.75"/>
+      <text x="38" y="228.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9" font-weight="700" fill="#223244">v0.9.0</text>
+      <text x="38" y="239" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.5" letter-spacing="0.5" fill="#526980">EXT</text>
+      <rect x="3" y="34" width="70" height="224" rx="3" fill="url(#cyl_xtoc_light)" pointer-events="none"/>
+    </g>
+  </g>
+  <rect x="0" y="258" width="76" height="4" fill="#cdb998"/>
+  <rect x="0" y="262" width="76" height="9" fill="#b89f78"/>
+  <rect x="0" y="271" width="76" height="3" fill="#9b825d"/>
+</svg>

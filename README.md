@@ -2,39 +2,19 @@
 
 Software engineer with nine years in data security and private cloud storage. I build small tools for everyday problems and ship them in public.
 
-<table width="100%">
-<tr><th align="left">Project</th><th align="left">What it does</th><th align="left" width="110">Latest</th></tr>
-<tr>
-<td><a href="https://bookmarkassistant.com/"><img src="assets/projects/bookmark-assistant.png" width="18" height="18" align="absmiddle" alt="Bookmark Assistant icon"> Bookmark Assistant</a></td>
-<td>Manage Chrome bookmarks locally, with optional Notion sync and Pro folder suggestions</td>
-<td><!-- RELEASE:bookmark-assistant:START --><a href="https://chromewebstore.google.com/detail/khffaaemphidjmhokafmiilkcjpgiije">v1.5.1</a><br><sub>2026-12-05</sub><!-- RELEASE:bookmark-assistant:END --></td>
-</tr>
-<tr>
-<td><a href="https://github.com/HiAriesZhou/Howler"><img src="assets/projects/howler.png" width="18" height="18" align="absmiddle" alt="Howler icon"> Howler</a></td>
-<td>Quick AI answers on parchment; no saved chat history</td>
-<td><!-- RELEASE:howler:START --><a href="https://github.com/HiAriesZhou/Howler/releases/tag/v0.1.18">v0.1.18</a><br><sub>2026-12-05</sub><!-- RELEASE:howler:END --></td>
-</tr>
-<tr>
-<td><a href="https://github.com/HiAriesZhou/Hairpin"><img src="assets/projects/hairpin.png" width="18" height="18" align="absmiddle" alt="Hairpin icon"> Hairpin</a></td>
-<td>Restores menu bar icons hidden by the notch</td>
-<td><!-- RELEASE:hairpin:START --><a href="https://github.com/HiAriesZhou/Hairpin/releases/tag/v0.3.4">v0.3.4</a><br><sub>2026-11-15</sub><!-- RELEASE:hairpin:END --></td>
-</tr>
-<tr>
-<td><a href="https://github.com/HiAriesZhou/Gezi"><img src="assets/projects/gezi.png" width="18" height="18" align="absmiddle" alt="Gezi icon"> Gezi</a></td>
-<td>A Kaku-first terminal Markdown editor. Reading and rendering today; editing next.</td>
-<td><!-- RELEASE:gezi:START --><a href="https://github.com/HiAriesZhou/Gezi/releases/tag/v0.1.16">v0.1.16</a><br><sub>2026-11-18</sub><!-- RELEASE:gezi:END --></td>
-</tr>
-<tr>
-<td><a href="https://github.com/HiAriesZhou/xtoc"><img src="assets/projects/xtoc.png" width="18" height="18" align="absmiddle" alt="XTOC icon"> XTOC</a></td>
-<td>A table of contents and clipper for X Articles</td>
-<td><!-- RELEASE:xtoc:START --><a href="https://github.com/HiAriesZhou/xtoc/releases/tag/v0.9.0">v0.9.0</a><br><sub>2026-10-27</sub><!-- RELEASE:xtoc:END --></td>
-</tr>
-<tr>
-<td><a href="https://github.com/HiAriesZhou/DashBye"><img src="assets/projects/dashbye.png" width="18" height="18" align="absmiddle" alt="DashBye icon"> DashBye</a></td>
-<td>Chrome Web Store publishing from your repo</td>
-<td><!-- RELEASE:dashbye:START --><a href="https://github.com/HiAriesZhou/DashBye/releases/tag/v0.7.1">v0.7.1</a><br><sub>2026-10-30</sub><!-- RELEASE:dashbye:END --></td>
-</tr>
-</table>
+<p align="center">
+<a href="https://arieszhou.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookshelf/arimo-dark.svg"><img src="assets/bookshelf/arimo-light.svg" width="174" height="274" alt="Arimo mascot, arieszhou.com"></picture></a><a href="https://bookmarkassistant.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookshelf/bookmark-assistant-dark.svg"><img src="assets/bookshelf/bookmark-assistant-light.svg" width="82" height="274" alt="Bookmark Assistant"></picture></a><a href="https://pbz.arieszhou.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookshelf/pbz-companion-dark.svg"><img src="assets/bookshelf/pbz-companion-light.svg" width="88" height="274" alt="红绿灯｜《影之刃零》江湖指南"></picture></a><a href="https://github.com/HiAriesZhou/Howler"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookshelf/howler-dark.svg"><img src="assets/bookshelf/howler-light.svg" width="78" height="274" alt="Howler"></picture></a><a href="https://github.com/HiAriesZhou/Hairpin"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookshelf/hairpin-dark.svg"><img src="assets/bookshelf/hairpin-light.svg" width="74" height="274" alt="Hairpin"></picture></a><a href="https://github.com/HiAriesZhou/Gezi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookshelf/gezi-dark.svg"><img src="assets/bookshelf/gezi-light.svg" width="82" height="274" alt="Gezi"></picture></a><a href="https://github.com/HiAriesZhou/xtoc"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookshelf/xtoc-dark.svg"><img src="assets/bookshelf/xtoc-light.svg" width="76" height="274" alt="XTOC"></picture></a><a href="https://github.com/HiAriesZhou/DashBye"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookshelf/dashbye-dark.svg"><img src="assets/bookshelf/dashbye-light.svg" width="104" height="274" alt="DashBye"></picture></a>
+</p>
+
+<p>
+<a href="https://bookmarkassistant.com/"><img src="assets/projects/bookmark-assistant.png" width="16" height="16" align="absmiddle" alt=""> <strong>Bookmark Assistant</strong></a> · Chrome bookmark manager with Notion sync &amp; Pro suggestions · <!-- RELEASE:bookmark-assistant:START --><sub><a href="https://chromewebstore.google.com/detail/khffaaemphidjmhokafmiilkcjpgiije">v1.5.1</a> · 2026-12-05</sub><!-- RELEASE:bookmark-assistant:END --><br>
+<a href="https://pbz.arieszhou.com/"><img src="assets/projects/pbz-companion.png" width="16" height="16" align="absmiddle" alt=""> <strong>红绿灯｜《影之刃零》江湖指南</strong></a> · Unofficial Phantom Blade Zero quest &amp; collectible map · <!-- RELEASE:pbz-companion:START --><sub><a href="https://github.com/HiAriesZhou/pbz-companion">Live</a> · 2026-12-09</sub><!-- RELEASE:pbz-companion:END --><br>
+<a href="https://github.com/HiAriesZhou/Howler"><img src="assets/projects/howler.png" width="16" height="16" align="absmiddle" alt=""> <strong>Howler</strong></a> · Quick AI answers on parchment; no saved chat history · <!-- RELEASE:howler:START --><sub><a href="https://github.com/HiAriesZhou/Howler/releases/tag/v0.1.18">v0.1.18</a> · 2026-12-05</sub><!-- RELEASE:howler:END --><br>
+<a href="https://github.com/HiAriesZhou/Hairpin"><img src="assets/projects/hairpin.png" width="16" height="16" align="absmiddle" alt=""> <strong>Hairpin</strong></a> · Restores menu bar icons hidden by the notch · <!-- RELEASE:hairpin:START --><sub><a href="https://github.com/HiAriesZhou/Hairpin/releases/tag/v0.3.4">v0.3.4</a> · 2026-11-15</sub><!-- RELEASE:hairpin:END --><br>
+<a href="https://github.com/HiAriesZhou/Gezi"><img src="assets/projects/gezi.png" width="16" height="16" align="absmiddle" alt=""> <strong>Gezi</strong></a> · A Kaku-first terminal Markdown editor. Reading and rendering today; editing next. · <!-- RELEASE:gezi:START --><sub><a href="https://github.com/HiAriesZhou/Gezi/releases/tag/v0.1.16">v0.1.16</a> · 2026-11-18</sub><!-- RELEASE:gezi:END --><br>
+<a href="https://github.com/HiAriesZhou/xtoc"><img src="assets/projects/xtoc.png" width="16" height="16" align="absmiddle" alt=""> <strong>XTOC</strong></a> · A table of contents and clipper for X Articles · <!-- RELEASE:xtoc:START --><sub><a href="https://github.com/HiAriesZhou/xtoc/releases/tag/v0.9.0">v0.9.0</a> · 2026-10-27</sub><!-- RELEASE:xtoc:END --><br>
+<a href="https://github.com/HiAriesZhou/DashBye"><img src="assets/projects/dashbye.png" width="16" height="16" align="absmiddle" alt=""> <strong>DashBye</strong></a> · Chrome Web Store publishing from your repo · <!-- RELEASE:dashbye:START --><sub><a href="https://github.com/HiAriesZhou/DashBye/releases/tag/v0.7.1">v0.7.1</a> · 2026-10-30</sub><!-- RELEASE:dashbye:END -->
+</p>
 
 **Recent writing**
 

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="274" viewBox="0 0 82 274" role="img" aria-label="Bookmark Assistant (v1.5.1)">
+  <defs>
+    <clipPath id="above_bookmark-assistant_light">
+      <rect x="0" y="0" width="82" height="258"/>
+    </clipPath>
+    <linearGradient id="cyl_bookmark-assistant_light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="10%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="94%" stop-color="#000000" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="head_bookmark-assistant_light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d2ae66"/>
+      <stop offset="50%" stop-color="#f4eee2"/>
+      <stop offset="100%" stop-color="#d2ae66"/>
+    </linearGradient>
+    <pattern id="cloth_bookmark-assistant_light" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M 0 2 H 4 M 2 0 V 4" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="255" width="80" height="4" rx="2" fill="rgba(35,24,12,0.16)"/>
+  <g clip-path="url(#above_bookmark-assistant_light)">
+    <g>
+      <rect x="7" y="15.5" width="68" height="3" rx="1.5" fill="url(#head_bookmark-assistant_light)"/>
+      <rect x="3" y="18" width="76" height="240" rx="3" fill="#2b5b4c" stroke="#1e4237" stroke-width="0.9"/>
+      <rect x="3" y="18" width="76" height="240" rx="3" fill="url(#cloth_bookmark-assistant_light)"/>
+      <line x1="7" y1="32" x2="75" y2="32" stroke="#d2ae66" stroke-width="1.2" opacity="0.78"/>
+      <line x1="7" y1="34" x2="75" y2="34" stroke="#000" stroke-width="0.6" opacity="0.2"/>
+      <line x1="7" y1="72" x2="75" y2="72" stroke="#d2ae66" stroke-width="1.2" opacity="0.78"/>
+      <line x1="7" y1="74" x2="75" y2="74" stroke="#000" stroke-width="0.6" opacity="0.2"/>
+      <line x1="7" y1="209" x2="75" y2="209" stroke="#d2ae66" stroke-width="1.2" opacity="0.78"/>
+      <line x1="7" y1="211" x2="75" y2="211" stroke="#000" stroke-width="0.6" opacity="0.2"/>
+      <line x1="7" y1="246" x2="75" y2="246" stroke="#d2ae66" stroke-width="1.2" opacity="0.78"/>
+      <line x1="7" y1="248" x2="75" y2="248" stroke="#000" stroke-width="0.6" opacity="0.2"/>
+      <rect x="11" y="80" width="60" height="122" rx="2" fill="none" stroke="#d2ae66" stroke-width="0.75" opacity="0.58"/>
+      <rect x="27.5" y="38" width="27" height="27" rx="5" fill="#f5efe2" opacity="0.95"/>
+      <image x="30.5" y="41" width="21" height="21" href="data:image/png;base64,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" preserveAspectRatio="xMidYMid meet"/>
+      <text x="41" y="141" text-anchor="middle" dominant-baseline="central" transform="rotate(90 41 141)" font-family="Georgia,'Times New Roman',serif" font-size="10.4" font-weight="700" letter-spacing="0.25" fill="#f4eee2">Bookmark Assistant</text>
+      <rect x="10" y="217" width="62" height="28" rx="2" fill="#f5efe2" stroke="#b59b67" stroke-width="0.75"/>
+      <text x="41" y="228.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9" font-weight="700" fill="#1e4237">v1.5.1</text>
+      <text x="41" y="239" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.5" letter-spacing="0.5" fill="#5b6d64">EXT</text>
+      <rect x="3" y="18" width="76" height="240" rx="3" fill="url(#cyl_bookmark-assistant_light)" pointer-events="none"/>
+    </g>
+  </g>
+  <rect x="0" y="258" width="82" height="4" fill="#cdb998"/>
+  <rect x="0" y="262" width="82" height="9" fill="#b89f78"/>
+  <rect x="0" y="271" width="82" height="3" fill="#9b825d"/>
+</svg>
