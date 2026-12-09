@@ -28,13 +28,15 @@ test("escapeXml encodes all XML special characters", () => {
 
 test("extractReadmeVersions reads release links and skips empty placeholders", () => {
   const sample = [
-    `<!-- RELEASE:bookmark-assistant:START --><sub><a href="https://example.com">v1.5&amp;1</a> · 2026-12-05</sub><!-- RELEASE:bookmark-assistant:END -->`,
-    `<!-- RELEASE:pbz-companion:START --><sub><a href="https://example.com">Live</a> · 2026-12-09</sub><!-- RELEASE:pbz-companion:END -->`,
-    `<!-- RELEASE:howler:START --><sub>No release yet</sub><!-- RELEASE:howler:END -->`,
+    `<!-- RELEASE:bookmark-assistant:START --><a href="https://example.com">v1.5&amp;1</a>&nbsp;·&nbsp;2026-12-05<!-- RELEASE:bookmark-assistant:END -->`,
+    `<!-- RELEASE:pbz-companion:START --><a href="https://example.com">Live</a>&nbsp;·&nbsp;2026-12-09<!-- RELEASE:pbz-companion:END -->`,
+    `<!-- RELEASE:howler:START -->No release yet<!-- RELEASE:howler:END -->`,
+    `<!-- RELEASE:hairpin:START -->v0.3.4&nbsp;·&nbsp;2026-11-15<!-- RELEASE:hairpin:END -->`,
   ].join("\n");
   assert.deepEqual(extractReadmeVersions(sample), {
     "bookmark-assistant": "v1.5&1",
     "pbz-companion": "Live",
+    hairpin: "v0.3.4",
   });
 });
 
@@ -89,6 +91,7 @@ test("renderBookshelf generates all light/dark SVGs cleanly and is idempotent", 
 
 test("README bookshelf row has zero gaps between books and matches SVG dimensions", async () => {
   const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+  assert.doesNotMatch(readme, /<sub\b/i, "Inline labels must share the text baseline");
   const shelfLine = readme
     .split("\n")
     .find((line) => line.includes("assets/bookshelf/arimo-light.svg"));

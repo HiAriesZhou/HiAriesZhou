@@ -189,22 +189,23 @@ test("writes each project's latest release, live repo date, bookshelf SVGs and t
   const context = await fixture(t);
   assert.equal((await context.run()).code, 0);
   const readme = await context.readme();
+  assert.doesNotMatch(readme, /<sub\b/i, "Inline labels must share the text baseline");
   assert.equal(
     section(readme, "RELEASE:alpha"),
-    '<sub><a href="https://github.com/o/Alpha/releases/tag/v1.10.0">v1.10.0</a> · 2026-09-01</sub>'
+    '<a href="https://github.com/o/Alpha/releases/tag/v1.10.0">v1.10.0</a>&nbsp;·&nbsp;2026-09-01'
   );
-  assert.equal(section(readme, "RELEASE:beta"), "<sub>No release yet</sub>");
+  assert.equal(section(readme, "RELEASE:beta"), "No release yet");
   assert.equal(
     section(readme, "RELEASE:gamma"),
-    '<sub><a href="https://github.com/o/Gamma">Live</a> · 2026-11-12</sub>'
+    '<a href="https://github.com/o/Gamma">Live</a>&nbsp;·&nbsp;2026-11-12'
   );
   assert.equal(
     section(readme, "RELEASE:bookmark-assistant"),
-    `<sub><a href="${BOOKMARK_ASSISTANT_STORE_URL}">v1.4.3</a> · 2026-10-05</sub>`
+    `<a href="${BOOKMARK_ASSISTANT_STORE_URL}">v1.4.3</a>&nbsp;·&nbsp;2026-10-05`
   );
   assert.equal(
     section(readme, "PROFILE_POSTS"),
-    '<sub>2026-10-05</sub> &nbsp; <a href="https://arieszhou.com/blog/newest">Newest</a><br>\n<sub>2026-09-07</sub> &nbsp; <a href="https://arieszhou.com/blog/middle">Middle</a><br>\n<sub>2026-08-03</sub> &nbsp; <a href="https://arieszhou.com/blog/tom">Tom &amp; &quot;Jerry&quot;</a>'
+    '2026-10-05&nbsp;· <a href="https://arieszhou.com/blog/newest">Newest</a><br>\n2026-09-07&nbsp;· <a href="https://arieszhou.com/blog/middle">Middle</a><br>\n2026-08-03&nbsp;· <a href="https://arieszhou.com/blog/tom">Tom &amp; &quot;Jerry&quot;</a>'
   );
   assert.ok(readme.startsWith("### Hi\n<p>"));
   assert.ok(readme.endsWith("[Home](https://example.com/)\n"));
@@ -277,7 +278,7 @@ test("RSS failure preserves posts and reports failure", async (t) => {
 test("clears a removed release after a successful empty response", async (t) => {
   const context = await fixture(t, { releases: [] });
   assert.equal((await context.run()).code, 0);
-  assert.equal(section(await context.readme(), "RELEASE:alpha"), "<sub>No release yet</sub>");
+  assert.equal(section(await context.readme(), "RELEASE:alpha"), "No release yet");
 });
 
 test("encodes Markdown punctuation in inline article titles", async (t) => {
@@ -303,9 +304,9 @@ test("labels unknown dates without inventing a publication date", async (t) => {
     liveRepo: { ...LIVE_REPO, pushed_at: "invalid" },
   });
   assert.equal((await context.run()).code, 0);
-  assert.match(section(await context.readme(), "RELEASE:alpha"), /· Date unavailable<\/sub>/);
-  assert.match(section(await context.readme(), "RELEASE:gamma"), /· Date unavailable<\/sub>/);
-  assert.match(section(await context.readme(), "PROFILE_POSTS"), /<sub>Date unavailable<\/sub>/);
+  assert.match(section(await context.readme(), "RELEASE:alpha"), /·&nbsp;Date unavailable$/);
+  assert.match(section(await context.readme(), "RELEASE:gamma"), /·&nbsp;Date unavailable$/);
+  assert.match(section(await context.readme(), "PROFILE_POSTS"), /^Date unavailable&nbsp;· /);
 });
 
 for (const publishedAt of ["", "2026-11-10T08:00:00Z"]) {
@@ -327,7 +328,7 @@ for (const publishedAt of ["", "2026-11-10T08:00:00Z"]) {
     });
     assert.equal(
       section(await context.readme(), "RELEASE:bookmark-assistant"),
-      `<sub><a href="${BOOKMARK_ASSISTANT_STORE_URL}">v1.5.0</a> · ${publishedAt ? "2026-11-10" : "Date unavailable"}</sub>`
+      `<a href="${BOOKMARK_ASSISTANT_STORE_URL}">v1.5.0</a>&nbsp;·&nbsp;${publishedAt ? "2026-11-10" : "Date unavailable"}`
     );
   });
 }

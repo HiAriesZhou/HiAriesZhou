@@ -680,8 +680,8 @@ export async function renderBookshelf({
   return written;
 }
 
-// Match the entities written by the README renderer and decode exactly once.
-const README_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"' };
+// Decode README entities exactly once, including spacing before the date.
+const README_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " " };
 
 export function extractReadmeVersions(readme) {
   const versions = {};
@@ -696,9 +696,11 @@ export function extractReadmeVersions(readme) {
 
     const body = readme.slice(start + startMarker.length, end).trim();
     const linkMatch = body.match(/<a\b[^>]*>([^<]+)<\/a>/i);
-    const plain = (linkMatch ? linkMatch[1] : body.replace(/<[^>]+>/g, "").split("·")[0]).trim();
+    const plain = (linkMatch ? linkMatch[1] : body.replace(/<[^>]+>/g, "").split("·")[0])
+      .replace(/&(amp|lt|gt|quot|nbsp);/g, (_, entity) => README_ENTITIES[entity])
+      .trim();
     if (plain && !/^no release yet$/i.test(plain)) {
-      versions[book.key] = plain.replace(/&(amp|lt|gt|quot);/g, (_, entity) => README_ENTITIES[entity]);
+      versions[book.key] = plain;
     }
   }
   return versions;

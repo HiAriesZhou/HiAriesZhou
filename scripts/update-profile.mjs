@@ -425,7 +425,7 @@ function errorMessage(error) {
 
 function renderRelease(release) {
   if (!release.version) {
-    return "<sub>No release yet</sub>";
+    return "No release yet";
   }
 
   const version = escapeHtml(release.version);
@@ -433,7 +433,7 @@ function renderRelease(release) {
     ? `<a href="${escapeHtml(release.url)}">${version}</a>`
     : version;
   const date = release.date || "Date unavailable";
-  return `<sub>${versionHtml} · ${escapeHtml(date)}</sub>`;
+  return `${versionHtml}&nbsp;·&nbsp;${escapeHtml(date)}`;
 }
 
 function renderPosts(posts) {
@@ -442,7 +442,7 @@ function renderPosts(posts) {
       const title = escapeHtml(truncateMiddle(post.title, config.titleMaxLength))
         .replace(/[\\`*_~\[\]]/g, (character) => `&#${character.charCodeAt(0)};`);
       const date = escapeHtml(post.date || "Date unavailable");
-      return `<sub>${date}</sub> &nbsp; <a href="${escapeHtml(post.url)}">${title}</a>`;
+      return `${date}&nbsp;· <a href="${escapeHtml(post.url)}">${title}</a>`;
     })
     .join("<br>\n");
 }
