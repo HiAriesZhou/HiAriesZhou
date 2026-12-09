@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { extractReadmeVersions, renderBookshelf } from "./render-bookshelf.mjs";
 
 const README_PATH = process.env.README_PATH
   ? pathToFileURL(resolve(process.env.README_PATH))
@@ -12,10 +13,18 @@ const BOOKMARK_ASSISTANT_STORE_URL =
 const REQUEST_TIMEOUT_MS = 30_000;
 
 const config = {
-  releaseRepos: parseReleaseRepos(
+  releaseRepos: parseRepos(
     process.env.RELEASE_REPOS ||
-    "HiAriesZhou/xtoc,HiAriesZhou/DashBye,HiAriesZhou/Hairpin,HiAriesZhou/Howler,HiAriesZhou/Gezi"
+      "HiAriesZhou/xtoc,HiAriesZhou/DashBye,HiAriesZhou/Hairpin,HiAriesZhou/Howler,HiAriesZhou/Gezi",
+    "RELEASE_REPOS"
   ),
+  liveRepos:
+    process.env.LIVE_REPOS === "none"
+      ? []
+      : parseRepos(
+          process.env.LIVE_REPOS || "HiAriesZhou/pbz-companion",
+          "LIVE_REPOS"
+        ),
   blogFeedUrl:
     process.env.BLOG_FEED_URL || "https://arieszhou.com/rss.en.xml",
   postLimit: Number(process.env.POST_LIMIT || 3),
@@ -23,26 +32,35 @@ const config = {
   githubApiBaseUrl: process.env.GITHUB_API_BASE_URL || "https://api.github.com",
   bookmarkAssistantReleasePath: resolve(
     process.env.BOOKMARK_ASSISTANT_RELEASE_PATH ||
-    "data/bookmark-assistant-release.json"
+      "data/bookmark-assistant-release.json"
   ),
+  bookshelfDir: process.env.BOOKSHELF_DIR
+    ? resolve(process.env.BOOKSHELF_DIR)
+    : process.env.README_PATH
+      ? resolve(dirname(resolve(process.env.README_PATH)), "assets/bookshelf")
+      : fileURLToPath(new URL("../assets/bookshelf", import.meta.url)),
 };
 
 const token = process.env.GITHUB_TOKEN;
 const readme = await readFile(README_PATH, "utf8");
 const bookmarkAssistantRelease = await loadBookmarkAssistantRelease();
 
-const [releaseResult, postResult] = await Promise.allSettled([
+const [releaseResult, liveRepoResult, postResult] = await Promise.allSettled([
   getReleases(config.releaseRepos, config.githubApiBaseUrl),
+  getLiveRepos(config.liveRepos, config.githubApiBaseUrl),
   getPosts(config.blogFeedUrl, config.postLimit),
 ]);
 
 const releases = [
   ...(bookmarkAssistantRelease ? [bookmarkAssistantRelease] : []),
   ...valueOrWarn("releases", releaseResult, []),
+  ...valueOrWarn("live repos", liveRepoResult, []),
 ];
 const posts = valueOrWarn("posts", postResult, null);
 const updateFailed =
-  releaseResult.status === "rejected" || postResult.status === "rejected";
+  releaseResult.status === "rejected" ||
+  liveRepoResult.status === "rejected" ||
+  postResult.status === "rejected";
 
 const withReleases = releases.reduce(
   (text, release) =>
@@ -53,6 +71,11 @@ const nextReadme =
   posts && posts.length > 0
     ? replaceMarked(withReleases, POSTS_MARKER, renderPosts(posts))
     : withReleases;
+
+await renderBookshelf({
+  outDir: config.bookshelfDir,
+  versions: extractReadmeVersions(nextReadme),
+});
 
 if (nextReadme !== readme) {
   await writeFile(README_PATH, nextReadme);
@@ -147,7 +170,7 @@ function isNewerOrSameStoreVersion(incoming, saved) {
   return Boolean(incoming.date || !saved.date);
 }
 
-function parseReleaseRepos(value) {
+function parseRepos(value, envName) {
   return value
     .split(",")
     .map((repo) => repo.trim())
@@ -155,10 +178,45 @@ function parseReleaseRepos(value) {
     .map((fullName) => {
       const [owner, repo] = fullName.split("/");
       if (!owner || !repo) {
-        throw new Error(`Invalid repo in RELEASE_REPOS: ${fullName}`);
+        throw new Error(`Invalid repo in ${envName}: ${fullName}`);
       }
       return { owner, repo };
     });
+}
+
+async function getLiveRepos(repos, githubApiBaseUrl) {
+  const results = await Promise.all(
+    repos.map(async ({ owner, repo }) => {
+      const url = `${githubApiBaseUrl}/repos/${owner}/${repo}`;
+      const response = await fetch(url, {
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "Aries-0331-profile-updater",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          `GitHub repo request failed for ${owner}/${repo}: ${response.status}`
+        );
+      }
+
+      const data = await response.json();
+      if (data?.private !== false) {
+        throw new Error(`GitHub repo ${owner}/${repo} is not public`);
+      }
+      return {
+        key: repo.toLowerCase(),
+        version: "Live",
+        url: publicUrl(data.html_url) || `https://github.com/${owner}/${repo}`,
+        date: formatDate(data.pushed_at),
+      };
+    })
+  );
+
+  return results.filter(Boolean);
 }
 
 async function getReleases(repos, githubApiBaseUrl) {
@@ -367,7 +425,7 @@ function errorMessage(error) {
 
 function renderRelease(release) {
   if (!release.version) {
-    return "No release yet";
+    return "<sub>No release yet</sub>";
   }
 
   const version = escapeHtml(release.version);
@@ -375,7 +433,7 @@ function renderRelease(release) {
     ? `<a href="${escapeHtml(release.url)}">${version}</a>`
     : version;
   const date = release.date || "Date unavailable";
-  return `${versionHtml}<br><sub>${escapeHtml(date)}</sub>`;
+  return `<sub>${versionHtml} · ${escapeHtml(date)}</sub>`;
 }
 
 function renderPosts(posts) {

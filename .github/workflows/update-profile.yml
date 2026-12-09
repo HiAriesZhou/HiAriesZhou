@@ -40,6 +40,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_REPOS: HiAriesZhou/xtoc,HiAriesZhou/DashBye,HiAriesZhou/Hairpin,HiAriesZhou/Howler,HiAriesZhou/Gezi
+          LIVE_REPOS: HiAriesZhou/pbz-companion
           BOOKMARK_ASSISTANT_RELEASE_PAYLOAD: ${{ github.event.action == 'bookmark-assistant-release' && toJson(github.event.client_payload) || '' }}
           BLOG_FEED_URL: https://arieszhou.com/rss.en.xml
           POST_LIMIT: 3
@@ -53,7 +54,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/bookmark-assistant-release.json
           if [ "$UPDATE_OUTCOME" = "success" ]; then
-            git add README.md
+            git add -u -- README.md ':(glob)assets/bookshelf/*.svg'
           fi
           git diff --cached --quiet || git commit -m "Update profile activity"
           git push
