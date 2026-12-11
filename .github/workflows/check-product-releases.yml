@@ -1,6 +1,9 @@
 name: Check product releases
 
 on:
+  schedule:
+    # Daily check at 02:37 UTC avoids the crowded top of the hour.
+    - cron: "37 2 * * *"
   workflow_dispatch:
 
 permissions:
