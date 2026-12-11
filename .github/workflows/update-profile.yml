@@ -6,7 +6,7 @@ on:
     - cron: "17 */3 * * *"
   workflow_dispatch:
   repository_dispatch:
-    types: [bookmark-assistant-release, x-toc-release]
+    types: [bookmark-assistant-release, x-toc-release, product-release]
 
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Test updater
         run: node --test scripts/*.test.mjs
