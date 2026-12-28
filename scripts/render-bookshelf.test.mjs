@@ -4,7 +4,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import {
-  ARIMO_BOOKEND,
   BOOKSHELF_BOOKS,
   escapeXml,
   extractReadmeVersions,
@@ -89,27 +88,40 @@ test("renderBookshelf generates all light/dark SVGs cleanly and is idempotent", 
   assert.deepEqual(secondWrite, []);
 });
 
-test("README bookshelf row has zero gaps between books and matches SVG dimensions", async () => {
+test("README lists projects as text and keeps release markers", async () => {
   const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
   assert.doesNotMatch(readme, /<sub\b/i, "Inline labels must share the text baseline");
-  const shelfLine = readme
-    .split("\n")
-    .find((line) => line.includes("assets/bookshelf/arimo-light.svg"));
-  assert.ok(shelfLine, "README should contain bookshelf markup line");
-  assert.doesNotMatch(shelfLine, /<\/a>\s+<a\b/, "Adjacent shelf links must have zero whitespace");
+  assert.doesNotMatch(
+    readme,
+    /assets\/bookshelf\//,
+    "README should keep the text-list layout without bookshelf markup"
+  );
 
-  const expectedItems = [
-    { slug: ARIMO_BOOKEND.slug, width: ARIMO_BOOKEND.width },
-    ...BOOKSHELF_BOOKS.map((book) => ({ slug: book.slug, width: book.width })),
-  ];
-  for (const item of expectedItems) {
-    assert.ok(
-      shelfLine.includes(`srcset="assets/bookshelf/${item.slug}-dark.svg"`),
-      `Missing dark source for ${item.slug}`
+  const versions = extractReadmeVersions(readme);
+  for (const book of BOOKSHELF_BOOKS) {
+    assert.match(
+      readme,
+      new RegExp(`src="assets/projects/${book.iconFile}"`),
+      `Missing project icon for ${book.key}`
     );
-    assert.ok(
-      shelfLine.includes(`src="assets/bookshelf/${item.slug}-light.svg" width="${item.width}" height="274"`),
-      `Missing or mismatched light img width for ${item.slug}`
+    assert.match(
+      readme,
+      new RegExp(`<!-- RELEASE:${book.key}:START -->`),
+      `Missing release start marker for ${book.key}`
     );
+    assert.match(
+      readme,
+      new RegExp(`<!-- RELEASE:${book.key}:END -->`),
+      `Missing release end marker for ${book.key}`
+    );
+    assert.ok(versions[book.key], `README should expose a version for ${book.key}`);
   }
+
+  assert.match(
+    readme,
+    /<!-- RELEASE:bookmark-assistant:START --><a href="https:\/\/chromewebstore\.google\.com\/detail\/khffaaemphidjmhokafmiilkcjpgiije">/,
+    "Bookmark Assistant version should link to the Chrome Web Store"
+  );
+  assert.match(readme, /<!-- PROFILE_POSTS:START -->/);
+  assert.match(readme, /<!-- PROFILE_POSTS:END -->/);
 });
