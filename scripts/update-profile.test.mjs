@@ -209,6 +209,11 @@ test("writes each project's latest release, live repo date, bookshelf SVGs and t
   );
   assert.ok(readme.startsWith("### Hi\n<p>"));
   assert.ok(readme.endsWith("[Home](https://example.com/)\n"));
+  assert.doesNotMatch(
+    readme,
+    /assets\/bookshelf\//,
+    "Updater should not insert bookshelf markup into the README"
+  );
   const baSvg = await context.bookshelfSvg("bookmark-assistant-light.svg");
   assert.match(baSvg, />v1\.4\.3</);
   assert.equal((await context.run()).code, 0);
