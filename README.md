@@ -20,4 +20,4 @@ Open-source contributor & indie developer. I build practical tools for everyday 
 2026-10-14&nbsp;· <a href="https://www.arieszhou.com/blog/after-reverse-engineering-gets-easy">REA and Reverse Engineering</a><!-- PROFILE_POSTS:END -->
 </p>
 
-[Home](https://arieszhou.com/) · [About](https://arieszhou.com/about) · [X](https://x.com/AriesZhou)
+[Home](https://arieszhou.com/) · [About](https://arieszhou.com/about) · [X](https://x.com/heywenxuan)
